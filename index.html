@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NDP Map — Home</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="logo" href="#">NDP Map</a>
+        <nav class="main-nav">
+          <a href="#about">About</a>
+          <a href="#map-section">Map</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="auth-controls">
+          <button id="admin-btn" class="auth-btn">Admin</button>
+          <button id="logout-btn" class="auth-btn" style="display:none">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="wrap">
+        <h1>Visualize points of interest</h1>
+        <p>Interactive map embedded on the homepage — pan, zoom, and click markers for details.</p>
+        <p><a class="cta" href="#map-section">View the map</a></p>
+      </div>
+    </section>
+
+    <main>
+      <section id="about" class="wrap intro">
+        <h2>About this map</h2>
+        <p>This small demo shows how you can embed a Leaflet map with GeoJSON points on a homepage similar to the requested layout.</p>
+      </section>
+
+      <section id="map-section" class="map-section">
+        <div class="wrap map-wrap">
+          <div id="map" class="map-container" aria-label="Interactive map"></div>
+          <aside class="map-info">
+            <h3>Points</h3>
+            <p>Click markers on the map to open popups with details.</p>
+            <ul id="point-list"></ul>
+          </aside>
+        </div>
+      </section>
+
+      <section id="contact" class="wrap footer-cta">
+        <h2>Get in touch</h2>
+        <p>Want features like clustering, filtering, or an interactive sidebar? Ask and I'll add them.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">© NDP Map — Demo</div>
+    </footer>
+
+    <!-- Login modal (also used to create admin on first run) -->
+    <div id="login-modal" class="modal" aria-hidden="true">
+      <div class="modal-content">
+        <button id="modal-close" class="modal-close">×</button>
+        <h3 id="modal-title">Admin login</h3>
+        <form id="login-form">
+          <label>Username<br><input id="login-user" type="text" required></label>
+          <label>Password<br><input id="login-pass" type="password" required></label>
+          <label id="confirm-label" style="display:none">Confirm Password<br><input id="login-pass-confirm" type="password"></label>
+          <div id="login-msg" style="color:red;margin-top:.5rem"></div>
+          <div style="margin-top:.5rem"><button type="submit" class="cta">Sign in</button></div>
+        </form>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
